@@ -5,7 +5,7 @@ import csv
 import sys
 
 # File paths
-fasta_file = "human_sequence.backsplice.100bp.fa"  # Update with actual file path
+fasta_file = "circRNA.fa"  # Update with actual file path
 motif_file = "motif.text"  # Update with actual file path
 output_file = "RBP.txt"
 
