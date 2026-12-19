@@ -18,11 +18,11 @@ SRR11539497     FUS
 
 More importantly, the sra-toolkit will automatically download the cleaned paired or single-ended fastq file with low-quality reads and adaptors trimmed using fastp. Lets say if SRR11539497 is a single-ended read, the output file will be FUS_cleaned.fastq and if its a paired-ended read, the output file will be FUS_1_cleaned.fastq and FUS_2_cleaned.fastq.
 
-Additionally, lets say we want to download the SRA accessions of a protein, say FUS, containing three biological replicates, e.g. SRR11539497, SRR11539498, SRR11539499, in that case the sra.text will be as follows :
+Additionally, lets say we want to download the SRA accessions of a protein, say FUS, containing three biological replicates, e.g. SRR11539497, SRR11539498, SRR11539499, in this case of multiple replicates, prepare the sra.text as given in the main repository. Additionally, when you have more such proteins with single or multiple replicates, follow the same strategy as sra.text given in the repository.
 
-SRR11539497     FUS1
-SRR11539498     FUS2
-SRR11539499     FUS3
+After executing the SRA.sh script on the sra.text, clean, adaptor and low quality reads trimmed files will be obtained automatically based on wether the read is single or paired ended as discussed above
+
+
 
 ## Running CIRI2 on the fastq file obtained (BWA.sh)
 
