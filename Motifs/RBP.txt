@@ -1,0 +1,10 @@
+Sequence Header      Motif      HGNC Symbol Occurrences
+============================================================
+hsa-RP11-206L10_0001 TGTTT      CELF2      1
+hsa-RP11-206L10_0001 TTGTT      CELF2      1
+hsa-RP11-206L10_0001 CTGTCTG    CELF1      1
+hsa-RP11-206L10_0001 ATGTG      CELF2      1
+hsa-RP11-206L10_0001 TATGT      CELF2      2
+hsa-RP11-206L10_0001 TGTTC      CELF2      1
+hsa-RP11-206L10_0001 TATGTG     CELF2      1
+hsa-RP11-206L10_0001 TTTTA      KHDRBS1    2
