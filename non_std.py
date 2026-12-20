@@ -4,7 +4,7 @@ from Bio import SeqIO
 from Bio.Seq import Seq
 
 INPUT = "failed.fa"
-OUTPUT = "full_length_primers.tsv"
+OUTPUT = "primers.tsv"
 
 MIN_SEQUENCE_LENGTH = 120
 PRIMER_LENGTHS = [22, 21, 20]
