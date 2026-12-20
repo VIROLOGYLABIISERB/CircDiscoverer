@@ -4,7 +4,7 @@ from Bio import SeqIO
 from Bio.Seq import Seq
 
 INPUT = "failed.fa"
-OUTPUT = "primers.tsv"
+OUTPUT = "full_length_primers.tsv"
 
 MIN_SEQUENCE_LENGTH = 120
 PRIMER_LENGTHS = [22, 21, 20]
@@ -35,10 +35,8 @@ def make_pair(seq, start, product_size, primer_len):
     if end > len(seq):
         return None
 
-    # Forward primer: beginning of selected window
     forward = seq[start:start + primer_len]
 
-    # Reverse primer: reverse complement of end of window
     reverse = str(
         Seq(seq[end - primer_len:end]).reverse_complement()
     )
@@ -56,30 +54,6 @@ def make_pair(seq, start, product_size, primer_len):
     }
 
 
-def choose_primer_length(seq, start, product_size):
-
-    for length in PRIMER_LENGTHS:
-
-        pair = make_pair(seq, start, product_size, length)
-
-        if pair is None:
-            continue
-
-        # Basic filtering
-        if not (30 <= pair["forward_gc"] <= 80):
-            continue
-
-        if not (30 <= pair["reverse_gc"] <= 80):
-            continue
-
-        if abs(pair["forward_tm"] - pair["reverse_tm"]) > 5:
-            continue
-
-        return pair
-
-    return None
-
-
 def main():
 
     total = 0
@@ -90,7 +64,7 @@ def main():
     with open(OUTPUT, "w") as out:
 
         out.write(
-            "Hsa-ID\tPrimer_Type\tPair_ID\t"
+            "Hsa-ID\t"
             "F_Sequence_5_3\tF_Length(nt)\tF_Tm(°C)\tF_GC(%)\t"
             "R_Sequence_5_3\tR_Length(nt)\tR_Tm(°C)\tR_GC(%)\t"
             "Amplicon_Size(bp)\n"
@@ -135,7 +109,7 @@ def main():
                 full_count += 1
 
                 out.write(
-                    f"{seq_id}\tFull_length\tFull_length_1\t"
+                    f"{seq_id}\t"
                     f"{p['forward']}\t{p['forward_len']}\t"
                     f"{p['forward_tm']}\t{p['forward_gc']}\t"
                     f"{p['reverse']}\t{p['reverse_len']}\t"
@@ -155,7 +129,6 @@ def main():
                 if product_size > seq_len:
                     continue
 
-                # Try different positions to find a suitable pair
                 max_start = seq_len - product_size
 
                 positions = [
@@ -207,6 +180,7 @@ def main():
                 if found_pair:
 
                     pair_number += 1
+
                     used_pairs.add((
                         found_pair["forward"],
                         found_pair["reverse"]
@@ -215,7 +189,7 @@ def main():
                     p = found_pair
 
                     out.write(
-                        f"{seq_id}\tAdditional\tAdditional_{pair_number}\t"
+                        f"{seq_id}\t"
                         f"{p['forward']}\t{p['forward_len']}\t"
                         f"{p['forward_tm']}\t{p['forward_gc']}\t"
                         f"{p['reverse']}\t{p['reverse_len']}\t"
