@@ -41,9 +41,18 @@ Once the shortened backsplice junction of all the circRNAs is obtained, with the
 
 E.g., in the code in the script, i.e., awk '/^>/ {print; next} {print substr($0, 30, 23)}' "$files" > "${gene}_1.sgrna.fa", it means starting from 30th position in the shortened backsplice junction read, we need 23nt guide RNA. Likewise, the script can be adjusted according to the users.
 
-## Script to design qRT-PCR primers (gRNA.sh)
+## Script to design qRT-PCR primers (Design_primers.py)
 
-To design qRT-PCR primers for producing amplicons in the range of 120-200bp using primer3, we have presented
+To design qRT-PCR primers for producing amplicons in the range of 120-200bp using primer3, we have presented a script called Design_primers.py. The input to this script are 
+a) sree.fa: This file contains shortened 200nt circRNA sequences, where the backsplice junction of these shortened circRNA sequences lie in the 100th position. This sree.fa can also be renamed to any file name based on the user's requirement, and this file can be obtained from the script called backsplice.sh, where the parameter i.e. "(seq,length(seq)/2-25,50)}" should be made to "(seq,length(seq)/2-100,200)}". 
+
+The output produced on executing Design_primers.py is a main file named output.txt (details given in the GitHub). The other files include :
+
+- less.fa: This file contains sequences less than 120 nt
+- failed.fa: This file contains all those sequences with length of atleast 120 nt, for which primer3 couldnt design primer pairs, this file can be used to design primers following non-standard rules without primer3.
+
+## Script to design qRT-PCR primers without primer3 using non-standard rules (Design_primers.py)
+
 
 ## Script to scan RNA motifs of proteins in the circRNA (find.py)
 
