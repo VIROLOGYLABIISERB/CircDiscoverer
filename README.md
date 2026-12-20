@@ -49,14 +49,14 @@ a) sree.fa: This file contains shortened 200nt circRNA sequences, where the back
 The output produced on executing Design_primers.py is a main file named output.txt (details given in the GitHub). The other files include :
 
 - less.fa: This file contains sequences less than 120 nt
-- failed.fa: This file contains all those sequences with length of atleast 120 nt, for which primer3 couldnt design primer pairs, this file can be used to design primers following non-standard rules without primer3.
+- failed.fa: This file contains all those sequences with a length of at least 120 nt for which primer3 couldn't design primer pairs, this file can be used to design primers following non-standard rules without primer3.
 
 ## Script to design qRT-PCR primers without primer3 using non-standard rules (Design_primers.py)
-
+The main input for this script is a file named failed.fa, which contains sequences for which primer3 couldn't design primers
 
 ## Script to scan RNA motifs of proteins in the circRNA (find.py)
 
-To scan the RNA motifs in the circRNA sequences, the script is find.py. Briefly, users first need to make tab tab-separated file called motif.text. The column 1 of the file will be Motif, where we take the repective motif sequences and column 2 will be hgnc_symbol, where ahead of the motif sequences will be the name of the proteins corresponding to the motifs
+To scan the RNA motifs in the circRNA sequences, the script is find.py. Briefly, users first need to make a tab-separated file called motif.text. The column 1 of the file will be Motif, where we take the repective motif sequences and column 2 will be hgnc_symbol, where ahead of the motif sequences will be the name of the proteins corresponding to the motifs
 
 
 Here, the Motif column represents the RNA motifs, and the hgnc_symbol represents the name of the Protein.
