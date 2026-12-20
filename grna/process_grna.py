@@ -36,7 +36,7 @@ def find_homopolymer_positions(seq):
     return positions
 
 # ---------- MUTATE DANGER (protect 14–20 inclusive) ----------
-def mutate_in_homopolymer(seq, num_mutations=3, protect_start=14, protect_end=20):
+def mutate_in_homopolymer(seq, num_mutations=2, protect_start=14, protect_end=20):
 
     seq_list = list(seq)
 
