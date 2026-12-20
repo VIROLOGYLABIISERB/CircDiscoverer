@@ -32,14 +32,17 @@ After the fastq files are obtained, they can be subjected to running CIRI2 to de
 
 The script, i.e., backsplice.sh, is used to obtain shortened backsplice junction. Briefly, any circRNA of any length, eg, 1000, 2000 or 10,000nt length range, when passed into the backsplice.sh script in the final produces a uniform shortened equal length of the circRNA, in which the middle or half of the shortened length contains the backsplice junction.
 
-The part in the script, i.e., "(seq,length(seq)/2-25,50)}" can be varied according to the users. In this e.g., if we pass any length of circRNA in this script, in final, we will get 50 nt length of all the circRNAs with the middle portion, i.e., 25th position containing the backsplice junction.
+The part in the script, i.e., "(seq,length(seq)/2-25,50)}", can be varied according to the users. In this e.g., if we pass any length of circRNA in this script, in final, we will get 50 nt length of all the circRNAs with the middle portion, i.e., 25th position containing the backsplice junction.
 
 
-## Script to design guide RNAs (gRNA.sh)
+## Script to design guide RNAs (grna.py)
 
-Once the shortened backsplice junction of all the circRNAs is obtained, with the users knowing where the backsplice junction is present, then the users can design guide RNAs of various lengths covering the backsplice junction.
+First, create 50nt shortened backsplice junction sequence, containing the backsplice junction at 25th position, using the script backsplice.sh with the parameter of "(seq,length(seq)/2-25,50)}" for all the fasta file with the extension of ".fa". Once the shortened backsplice junction of circRNAs is obtained, use the script grna.py, which produces two files with extension of "*_sgrna.fa" and "*comp.sgrna.fa". Delete the files with the extension of *sgrna.fa and ".50bp.fa", for e.g. human.fa.backsplice.50bp.fa and human.fa_sgrna.fa.
 
-E.g., in the code in the script, i.e., awk '/^>/ {print; next} {print substr($0, 30, 23)}' "$files" > "${gene}_1.sgrna.fa", it means starting from 30th position in the shortened backsplice junction read, we need 23nt guide RNA. Likewise, the script can be adjusted according to the users.
+1.) Now run the script process_grna.py: This script will check all the spacer sequences in the file "*comp.sgrna.fa", and accordingly will design spacer sequences with and without mismatches as per the criteria of (https://doi.org/10.1038/s41587-020-0456-9), and produce two text files containing the spacers with and without mismatches, for e.g. human.fa_comp.sgrna_final_safe.txt, which contains spacers without any mismatches, and human.fa_comp.sgrna_final_danger.txt containing maximum 2 mismatches as per the criterion defined in (https://doi.org/10.1038/s41587-020-0456-9). All the demo files are given in the GitHub.
+
+2.) prx.sh : Now run this script, it will produce a new file containing list of Forward oligo (Column 2) & the Reverse oligos (column 3) for cloning the the spacers in RfxCas13d expressing plasmid vector called pXR004 to produce crRNA incorporatable in RfxCas13d. Very importantly, the same *txt files with the intact name that are obtained by running process_grna.py will be processed and form a new file with the same name itself as shown in the directory "grna/RfxCas13d"
+
 
 ## Script to design qRT-PCR primers (Design_primers.py)
 
