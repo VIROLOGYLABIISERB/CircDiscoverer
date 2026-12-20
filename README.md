@@ -41,6 +41,9 @@ Once the shortened backsplice junction of all the circRNAs is obtained, with the
 
 E.g., in the code in the script, i.e., awk '/^>/ {print; next} {print substr($0, 30, 23)}' "$files" > "${gene}_1.sgrna.fa", it means starting from 30th position in the shortened backsplice junction read, we need 23nt guide RNA. Likewise, the script can be adjusted according to the users.
 
+## Script to design qRT-PCR primers (gRNA.sh)
+
+To design qRT-PCR primers for producing amplicons in the range of 120-200bp using primer3, we have presented
 
 ## Script to scan RNA motifs of proteins in the circRNA (find.py)
 
