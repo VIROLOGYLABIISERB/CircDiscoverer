@@ -51,8 +51,8 @@ The output produced on executing Design_primers.py is a main file named output.t
 - less.fa: This file contains sequences less than 120 nt
 - failed.fa: This file contains all those sequences with a length of at least 120 nt for which primer3 couldn't design primer pairs, this file can be used to design primers following non-standard rules without primer3.
 
-## Script to design qRT-PCR primers without primer3 using non-standard rules (Design_primers.py)
-The main input for this script is a file named failed.fa, which contains sequences for which primer3 couldn't design primers
+## Script to design qRT-PCR primers without primer3 using non-standard rules (non_std.py)
+The main input for this script is a file named failed.fa, which contains sequences for which primer3 couldn't design primers. Executing this script generates a file named primers.tsv as shown in the Github.
 
 ## Script to scan RNA motifs of proteins in the circRNA (find.py)
 
